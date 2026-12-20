@@ -18,7 +18,7 @@ The repository currently contains the following Python implementations:
 - **Vectorized implementation:** Array-based calculations designed to reduce Python-level iteration and improve computational efficiency.
 - **Numerical integration:** Implementations of classical fourth-order [Runge–Kutta](https://www.differential-equations.com/chapter-8/runge-kutta/) and first-order [Symplectic Euler](https://en.wikipedia.org/wiki/Semi-implicit_Euler_method).
 
-The gravitational interactions are calculated directly between bodies, giving a computational complexity of \(O(N^2)\) per force evaluation.
+The gravitational interactions are calculated directly between bodies, giving a computational complexity of $$O(N^2)$$ per force evaluation.
 
 These implementations provide a foundation for studying the behaviour of numerical integrators and comparing different approaches to computational physics problems.
 
