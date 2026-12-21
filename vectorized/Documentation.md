@@ -1,5 +1,5 @@
 # Documentation — Vectorisation des méthodes numériques
-**21 décembre 2026 — 22h56**
+**21 décembre 2026 — 22h22**
 
 ## 1. Création du dossier `vectorized`
 
