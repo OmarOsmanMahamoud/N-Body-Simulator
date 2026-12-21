@@ -116,3 +116,6 @@ $$
 Comme pour Euler symplectique, je devrai veiller à effectuer chaque étape pour l'ensemble des corps avant de passer à la suivante.
 
 L'objectif est donc de terminer la correction d'Euler symplectique, puis de développer une implémentation correcte de Velocity Verlet avant de revenir aux méthodes de Runge-Kutta.
+
+
+<a href="https://stackexchange.com/users/46702143/omar-osman-mahamoud"><img src="https://stackexchange.com/users/flair/46702143.png" width="208" height="58" alt="profile for Omar Osman Mahamoud on Stack Exchange, a network of free, community-driven Q&amp;A sites" title="profile for Omar Osman Mahamoud on Stack Exchange, a network of free, community-driven Q&amp;A sites" /></a>
