@@ -117,5 +117,55 @@ Comme pour Euler symplectique, je devrai veiller à effectuer chaque étape pour
 
 L'objectif est donc de terminer la correction d'Euler symplectique, puis de développer une implémentation correcte de Velocity Verlet avant de revenir aux méthodes de Runge-Kutta.
 
+****
+
+****
+
+**22 décembre 2026 — 13h30**
+
+## Réimplémentation et correction de l'algorithme d'Euler symplectique
+
+L'implémentation de RK1 réalisée hier, bien que correcte, me laisse tout de même un peu insatisfait. En effet, l'introduction d'une liste `accel` pour stocker l'accélération de chaque corps à l'étape actuelle $n$, avant de passer à la mise à jour de l'étape suivante $n+1$, me gêne.
+
+Aujourd'hui, je devais déboguer le code `symplectic_euler.py` du 20 décembre. Pour ce faire, j'ai imaginé sur papier l'algorithme suivant :
+
+```python
+for i in range(N-1):
+
+        # updating v_{n+1} with x_n for all bodies
+        for j in range(len(pvs)):
+            pvs[j][2:, i+1] = pvs[j][2:, i]
+            for k in range(len(pvs)):
+                if k != j:
+                    pvs[j][2:, i+1] += g((i, k), pvs[j][:2, i])*h
+
+        # updating v_{n+1} with x_n for all bodies
+        for j in range(len(pvs)):
+            pvs[j][:2, i+1] = pvs[j][:2, i]
+            for k in range(len(pvs)):
+                if k != j:
+                    pvs[j][:2, i+1] += f((i, k), pvs[j][2:, i+1])*h
+```
+
+Conceptuellement, je voulais d'abord mettre à jour les $v_{n+1}$ de tous les corps, puis utiliser ces nouvelles vitesses pour mettre à jour les $x_{n+1}$. À première vue, cela semblait fonctionner, mais c'est lors de la mise à jour des $x_{n+1}$ que le problème apparaît : je répète inutilement une sommation des vitesses $v_n$ des autres corps $k$.
+
+La version finale ressemble donc à celle-ci :
+
+```python
+for i in range(N-1):
+
+        # updating v_{n+1} with x_n for all bodies
+        for j in range(len(pvs)):
+            pvs[j][2:, i+1] = pvs[j][2:, i]
+            for k in range(len(pvs)):
+                if k != j:
+                    pvs[j][2:, i+1] += g((i, k), pvs[j][:2, i])*h
+
+        # updating x_{n+1} with v_{n+1}
+        for j in range(len(pvs)):
+            pvs[j][:2, i+1] = pvs[j][:2, i] + f((i, k), pvs[j][2:, i+1])*h
+```
+
+On s'en sort sans avoir à introduite une liste `accel` ou autre.
 
 <a href="https://stackexchange.com/users/46702143/omar-osman-mahamoud"><img src="https://stackexchange.com/users/flair/46702143.png" width="208" height="58" alt="profile for Omar Osman Mahamoud on Stack Exchange, a network of free, community-driven Q&amp;A sites" title="profile for Omar Osman Mahamoud on Stack Exchange, a network of free, community-driven Q&amp;A sites" /></a>
